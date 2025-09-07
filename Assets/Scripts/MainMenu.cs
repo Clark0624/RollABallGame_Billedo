@@ -3,33 +3,41 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField] private GameObject mainMenuPanel;   // drag MainMenuPanel here
-    [SerializeField] private GameObject categoryPanel;   // drag CategoryPanel here
+    [SerializeField] private GameObject mainMenuPanel;  
+    [SerializeField] private GameObject categoryPanel;   
+    [SerializeField] private GameObject optionsPanel;   // 🔹 add this
 
-    // Called when Start is clicked
     public void OpenCategories()
     {
-        Debug.Log("Start Button Clicked!");
-        mainMenuPanel.SetActive(false);   // hide menu
-        categoryPanel.SetActive(true);    // show category choices
+        mainMenuPanel.SetActive(false);
+        categoryPanel.SetActive(true);
     }
 
-    // Called when Level 1/2/3 is clicked
     public void PlayGame(string sceneName)
     {
         Debug.Log("Loading Scene: " + sceneName);
         SceneManager.LoadScene(sceneName);
     }
 
-    public void OpenOptions()
+ public void OpenOptions()
+{
+    Debug.Log("Options menu opened! Hiding category, showing options.");
+    mainMenuPanel.SetActive(false);
+
+    if (categoryPanel != null) categoryPanel.SetActive(false);
+    if (optionsPanel != null) optionsPanel.SetActive(true);
+}
+
+    public void CloseOptions()
     {
-        Debug.Log("Options menu opened!");
+        Debug.Log("Closing Options menu...");
+        optionsPanel.SetActive(false);
+        mainMenuPanel.SetActive(true);  // 🔹 go back to main menu
     }
 
     public void QuitGame()
     {
         Debug.Log("Quit Button Clicked!");
-
         #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
         #else
