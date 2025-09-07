@@ -8,7 +8,6 @@ public class PauseMenu : MonoBehaviour
 
     void Start()
     {
-        // make sure it's hidden at start
         if (pauseMenuUI != null)
             pauseMenuUI.SetActive(false);
     }
@@ -17,16 +16,18 @@ public class PauseMenu : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            Debug.Log("Escape pressed!"); // check if this runs
-            if (GameIsPaused)
-            {
-                Resume();
-            }
-            else
-            {
-                Pause();
-            }
+            Debug.Log("Escape pressed!");
+            TogglePause();
         }
+    }
+
+    // 🔹 Can be triggered by Escape OR PauseButton
+    public void TogglePause()
+    {
+        if (GameIsPaused)
+            Resume();
+        else
+            Pause();
     }
 
     public void Resume()

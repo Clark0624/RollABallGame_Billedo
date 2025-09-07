@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
 
     [Header("Respawn Settings")]
-    public float spawnImmunity = 10f; // seconds of invulnerability after respawn
+    public float spawnImmunity = 2f; // seconds of invulnerability after respawn
 
     private GameObject player;
     private float canDieAt = 0f;       // next time player can die
