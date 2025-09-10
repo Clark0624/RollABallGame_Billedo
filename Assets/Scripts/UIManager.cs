@@ -10,11 +10,14 @@ public class UIManager : MonoBehaviour
     public Text messageText;      // "YOU DIED" or "YOU WIN"
     public Text respawnText;      // "Press R to Restart" (death only)
     public Image fadePanel;       // Black overlay panel
+    public Text categoryText;     // <-- NEW (for Easy, Medium, Hard display)
 
     [Header("Fade Settings")]
     public float fadeDuration = 2f;
     public float messageDelay = 0.5f;
     public float respawnDelay = 2f;
+
+    private Coroutine categoryCoroutine; // track running coroutine
 
     private void Awake()
     {
@@ -26,7 +29,58 @@ public class UIManager : MonoBehaviour
 
     void Start()
     {
-        HideAllUI(true); // Reset instantly at start
+        HideAllUI(true);
+
+        if (categoryText) categoryText.gameObject.SetActive(false);
+
+        // 🔹 Show category if chosen in MainMenu
+        if (!string.IsNullOrEmpty(MainMenu.SelectedCategory))
+        {
+            Debug.Log("Showing category: " + MainMenu.SelectedCategory);
+            ShowCategory(MainMenu.SelectedCategory);
+        }
+        else
+        {
+            Debug.LogWarning("⚠ No category set in MainMenu.SelectedCategory");
+        }
+    }
+
+    // --------------------------
+    // CATEGORY DISPLAY
+    // --------------------------
+    public void ShowCategory(string categoryName)
+    {
+        if (categoryCoroutine != null) StopCoroutine(categoryCoroutine);
+        categoryCoroutine = StartCoroutine(CategorySequence(categoryName));
+    }
+
+    private IEnumerator CategorySequence(string categoryName)
+    {
+        if (categoryText == null) yield break;
+
+        // Setup
+        categoryText.text = categoryName;
+        categoryText.color = new Color(categoryText.color.r, categoryText.color.g, categoryText.color.b, 1);
+        categoryText.gameObject.SetActive(true);
+
+        Debug.Log("✅ Category text showing: " + categoryName);
+
+        // Wait 2 seconds visible
+        yield return new WaitForSeconds(2f);
+
+        // Fade out over 2 seconds
+        float t = 0f;
+        Color startColor = categoryText.color;
+        while (t < 2f)
+        {
+            t += Time.deltaTime;
+            float blend = Mathf.Clamp01(t / 2f);
+            categoryText.color = new Color(startColor.r, startColor.g, startColor.b, 1 - blend);
+            yield return null;
+        }
+
+        categoryText.gameObject.SetActive(false);
+        categoryCoroutine = null;
     }
 
     // --------------------------
@@ -42,10 +96,8 @@ public class UIManager : MonoBehaviour
     {
         Debug.Log("Death sequence started");
 
-        // Fade in but stop at 70% opacity so text is visible
         if (fadePanel) yield return StartCoroutine(FadeScreen(0.7f, fadeDuration));
 
-        // Show "YOU DIED"
         yield return new WaitForSeconds(messageDelay);
         if (messageText)
         {
@@ -54,7 +106,6 @@ public class UIManager : MonoBehaviour
             messageText.transform.SetAsLastSibling();
         }
 
-        // Show "Press R to Restart"
         yield return new WaitForSeconds(respawnDelay);
         if (respawnText)
         {
@@ -75,7 +126,6 @@ public class UIManager : MonoBehaviour
 
     private IEnumerator WinSequence()
     {
-        // Fade in slightly for dramatic effect (optional)
         if (fadePanel) yield return StartCoroutine(FadeScreen(0.3f, fadeDuration));
 
         yield return new WaitForSeconds(messageDelay);
@@ -87,7 +137,6 @@ public class UIManager : MonoBehaviour
             messageText.transform.SetAsLastSibling();
         }
 
-        // Don’t show respawn text, don’t pause game
         if (respawnText) respawnText.gameObject.SetActive(false);
     }
 
@@ -103,6 +152,7 @@ public class UIManager : MonoBehaviour
             if (messageText) messageText.gameObject.SetActive(false);
             if (respawnText) respawnText.gameObject.SetActive(false);
             if (fadePanel) fadePanel.color = new Color(0, 0, 0, 0);
+            if (categoryText) categoryText.gameObject.SetActive(false);
         }
         else
         {
@@ -114,6 +164,7 @@ public class UIManager : MonoBehaviour
     {
         if (messageText) messageText.gameObject.SetActive(false);
         if (respawnText) respawnText.gameObject.SetActive(false);
+        if (categoryText) categoryText.gameObject.SetActive(false);
 
         if (fadePanel) yield return StartCoroutine(FadeScreen(0f, fadeDuration));
     }

@@ -11,7 +11,7 @@ Library: D:\Clark's Files\RollABallGame_Billedo\Temp\BurstOutput\Data\Plugins\x8
 --linker-options=PdbAltPath="RollABallGame_Billedo_Data/Plugins/x86_64/lib_burst_generated.pdb"
 --generate-link-xml=Temp\burst.link.xml
 --temp-folder=D:\Clark's Files\RollABallGame_Billedo\Temp\Burst
---key-folder=C:/Program Files/Unity/Hub/Editor/6000.1.15f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
+--key-folder=D:/Clark's Files/Unity/6000.1.15f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
 --decode-folder=D:\Clark's Files\RollABallGame_Billedo\Library\Burst
 --output=D:\Clark's Files\RollABallGame_Billedo\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_generated
 --pdb-search-paths=Temp/ManagedSymbols/
@@ -123,7 +123,7 @@ Library: D:\Clark's Files\RollABallGame_Billedo\Temp\BurstOutput\Data\Plugins\x8
 --linker-options=PdbAltPath="RollABallGame_Billedo_Data/Plugins/x86_64/lib_burst_generated.pdb"
 --generate-link-xml=Temp\burst.link.xml
 --temp-folder=D:\Clark's Files\RollABallGame_Billedo\Temp\Burst
---key-folder=C:/Program Files/Unity/Hub/Editor/6000.1.15f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
+--key-folder=D:/Clark's Files/Unity/6000.1.15f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
 --decode-folder=D:\Clark's Files\RollABallGame_Billedo\Library\Burst
 --output=D:\Clark's Files\RollABallGame_Billedo\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_generated
 --pdb-search-paths=Temp/ManagedSymbols/
@@ -237,7 +237,7 @@ Library: D:\Clark's Files\RollABallGame_Billedo\Temp\BurstOutput\Data\Plugins\x8
 --linker-options=PdbAltPath="RollABallGame_Billedo_Data/Plugins/x86_64/lib_burst_generated.pdb"
 --generate-link-xml=Temp\burst.link.xml
 --temp-folder=D:\Clark's Files\RollABallGame_Billedo\Temp\Burst
---key-folder=C:/Program Files/Unity/Hub/Editor/6000.1.15f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
+--key-folder=D:/Clark's Files/Unity/6000.1.15f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
 --decode-folder=D:\Clark's Files\RollABallGame_Billedo\Library\Burst
 --output=D:\Clark's Files\RollABallGame_Billedo\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_generated
 --pdb-search-paths=Temp/ManagedSymbols/
@@ -258,7 +258,7 @@ Library: D:\Clark's Files\RollABallGame_Billedo\Temp\BurstOutput\Data\Plugins\x8
 --linker-options=PdbAltPath="RollABallGame_Billedo_Data/Plugins/x86_64/lib_burst_generated.pdb"
 --generate-link-xml=Temp\burst.link.xml
 --temp-folder=D:\Clark's Files\RollABallGame_Billedo\Temp\Burst
---key-folder=C:/Program Files/Unity/Hub/Editor/6000.1.15f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
+--key-folder=D:/Clark's Files/Unity/6000.1.15f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
 --decode-folder=D:\Clark's Files\RollABallGame_Billedo\Library\Burst
 --output=D:\Clark's Files\RollABallGame_Billedo\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_generated
 --pdb-search-paths=Temp/ManagedSymbols/

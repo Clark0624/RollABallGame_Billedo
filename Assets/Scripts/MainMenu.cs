@@ -5,7 +5,10 @@ public class MainMenu : MonoBehaviour
 {
     [SerializeField] private GameObject mainMenuPanel;  
     [SerializeField] private GameObject categoryPanel;   
-    [SerializeField] private GameObject optionsPanel;   // 🔹 add this
+    [SerializeField] private GameObject optionsPanel;
+
+    // 🔹 Store which category was chosen
+    public static string SelectedCategory = "";
 
     public void OpenCategories()
     {
@@ -13,26 +16,48 @@ public class MainMenu : MonoBehaviour
         categoryPanel.SetActive(true);
     }
 
-    public void PlayGame(string sceneName)
+    // -------------------------
+    // CATEGORY BUTTONS
+    // -------------------------
+    public void SelectEasy()
     {
-        Debug.Log("Loading Scene: " + sceneName);
-        SceneManager.LoadScene(sceneName);
+        SelectedCategory = "EASY MODE";   // <-- Save choice
+
+        // Load Easy scene
+        SceneManager.LoadScene("MiniGame1");
     }
 
- public void OpenOptions()
-{
-    Debug.Log("Options menu opened! Hiding category, showing options.");
-    mainMenuPanel.SetActive(false);
+    public void SelectMedium()
+    {
+        SelectedCategory = "MEDIUM MODE"; // <-- Save choice
 
-    if (categoryPanel != null) categoryPanel.SetActive(false);
-    if (optionsPanel != null) optionsPanel.SetActive(true);
-}
+        SceneManager.LoadScene("MiniGame2");
+    }
+
+    public void SelectHard()
+    {
+        SelectedCategory = "HARD MODE";   // <-- Save choice
+
+        SceneManager.LoadScene("MiniGame3");
+    }
+
+    // -------------------------
+    // OTHER MENUS
+    // -------------------------
+    public void OpenOptions()
+    {
+        Debug.Log("Options menu opened! Hiding category, showing options.");
+        mainMenuPanel.SetActive(false);
+
+        if (categoryPanel != null) categoryPanel.SetActive(false);
+        if (optionsPanel != null) optionsPanel.SetActive(true);
+    }
 
     public void CloseOptions()
     {
         Debug.Log("Closing Options menu...");
         optionsPanel.SetActive(false);
-        mainMenuPanel.SetActive(true);  // 🔹 go back to main menu
+        mainMenuPanel.SetActive(true);
     }
 
     public void QuitGame()
